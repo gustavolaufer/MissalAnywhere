@@ -1,3 +1,14 @@
 <resources>
     <string name="app_name">Bible Anywhere</string>
+
+    <string name="error_message">Couldn\'t load today\'s readings. Check your connection and try again.</string>
+    <string name="retry_button">Try again</string>
+
+    <string name="heading_first_reading">First Reading</string>
+    <string name="heading_psalm">Responsorial Psalm</string>
+    <string name="heading_second_reading">Second Reading</string>
+    <string name="heading_gospel">Gospel</string>
+
+    <string name="footer_credit">Readings courtesy of Evangelizo / dailygospel.org</string>
+    <string name="footer_link_url">https://dailygospel.org</string>
 </resources>
