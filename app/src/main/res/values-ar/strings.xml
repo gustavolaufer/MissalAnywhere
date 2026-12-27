@@ -18,4 +18,14 @@
     <string name="font_size_extra_large">حجم نص كبير جدًا</string>
 
     <string name="footer_credit_prefix">القراءات بإذن من</string>
+
+    <string name="support_menu_entry">دعم التطبيق</string>
+    <string name="support_title">دعم التطبيق</string>
+    <string name="support_description">تطبيق Missal Anywhere مجاني، وتبقى كل قراءة مجانية للجميع. إذا كنت ترغب في المساعدة في تطويره، يمكنك تقديم مساهمة اختيارية لمرة واحدة. هذا لا يفتح أي ميزات إضافية.</string>
+    <string name="support_unavailable">الدعم غير متاح في الوقت الحالي.</string>
+    <string name="support_thank_you">شكرًا لك! مساهمتك تعني الكثير. يمكنك دعم التطبيق مرة أخرى في وقت آخر.</string>
+    <string name="support_pending">لا تزال عملية الدفع قيد المعالجة. سنشكرك بمجرد اكتمالها.</string>
+    <string name="support_option_small">صغيرة</string>
+    <string name="support_option_medium">متوسطة</string>
+    <string name="support_option_large">كبيرة</string>
 </resources>

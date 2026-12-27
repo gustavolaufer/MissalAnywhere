@@ -18,4 +18,14 @@
     <string name="font_size_extra_large">Extra grote tekstgrootte</string>
 
     <string name="footer_credit_prefix">Lezingen met dank aan</string>
+
+    <string name="support_menu_entry">App ondersteunen</string>
+    <string name="support_title">App ondersteunen</string>
+    <string name="support_description">Missal Anywhere is gratis, en elke lezing blijft gratis voor iedereen. Als je de ontwikkeling wilt steunen, kun je een optionele eenmalige bijdrage leveren. Dit ontgrendelt geen extra functies.</string>
+    <string name="support_unavailable">Ondersteuning is op dit moment niet beschikbaar.</string>
+    <string name="support_thank_you">Bedankt! Je bijdrage betekent veel. Je kunt de app een andere keer opnieuw steunen.</string>
+    <string name="support_pending">Je betaling wordt nog verwerkt. We bedanken je zodra deze is voltooid.</string>
+    <string name="support_option_small">Klein</string>
+    <string name="support_option_medium">Gemiddeld</string>
+    <string name="support_option_large">Groot</string>
 </resources>

@@ -45,6 +45,7 @@ fun ReadingsMenuContent(
     onFontSizeSelected: (FontSizeLevel) -> Unit,
     onLanguageSelected: (AppLanguage) -> Unit,
     onOpenReading: (ReadingSection) -> Unit,
+    onSupportClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -111,7 +112,17 @@ fun ReadingsMenuContent(
             onClick = { onOpenReading(ReadingSection.GOSPEL) }
         )
 
-        Spacer(Modifier.height(28.dp))
+        Spacer(Modifier.height(20.dp))
+        Surface(onClick = onSupportClick, color = Color.Transparent, modifier = Modifier.fillMaxWidth()) {
+            Text(
+                text = stringResource(R.string.support_menu_entry),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(vertical = 8.dp)
+            )
+        }
+
+        Spacer(Modifier.height(8.dp))
         FooterCredit(
             attributionText = readings.attributionText,
             sourceUrl = readings.sourceUrl,

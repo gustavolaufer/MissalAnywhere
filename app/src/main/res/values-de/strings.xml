@@ -18,4 +18,14 @@
     <string name="font_size_extra_large">Sehr große Textgröße</string>
 
     <string name="footer_credit_prefix">Lesungen mit freundlicher Genehmigung von</string>
+
+    <string name="support_menu_entry">App unterstützen</string>
+    <string name="support_title">App unterstützen</string>
+    <string name="support_description">Missal Anywhere ist kostenlos, und jede Lesung bleibt für alle kostenlos. Wenn du die Entwicklung unterstützen möchtest, kannst du einen optionalen einmaligen Beitrag leisten. Dadurch werden keine zusätzlichen Funktionen freigeschaltet.</string>
+    <string name="support_unavailable">Unterstützung ist derzeit nicht verfügbar.</string>
+    <string name="support_thank_you">Danke! Dein Beitrag bedeutet uns viel. Du kannst die App gerne ein anderes Mal wieder unterstützen.</string>
+    <string name="support_pending">Deine Zahlung wird noch bearbeitet. Wir bedanken uns, sobald sie abgeschlossen ist.</string>
+    <string name="support_option_small">Klein</string>
+    <string name="support_option_medium">Mittel</string>
+    <string name="support_option_large">Groß</string>
 </resources>

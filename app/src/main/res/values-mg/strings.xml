@@ -18,4 +18,14 @@
     <string name="font_size_extra_large">Soratra lehibe dia lehibe</string>
 
     <string name="footer_credit_prefix">Vakiteny avy amin\'ny</string>
+
+    <string name="support_menu_entry">Manohana ny application</string>
+    <string name="support_title">Manohana ny application</string>
+    <string name="support_description">Maimaim-poana ny Missal Anywhere, ary mijanona ho maimaim-poana ho an\'ny rehetra ny vakiteny rehetra. Raha te hanampy amin\'ny fampandrosoana azy ianao, dia afaka manome fanampiana tsy voatery iray ihany. Tsy mamoha endri-javatra fanampiny izany.</string>
+    <string name="support_unavailable">Tsy misy azo atao ny fanohanana amin\'izao fotoana izao.</string>
+    <string name="support_thank_you">Misaotra! Betsaka ny dikan\'ny fanampianao. Afaka manohana ny application indray ianao amin\'ny fotoana hafa.</string>
+    <string name="support_pending">Mbola amin\'ny fizotran\'ny fanaraha-maso ny fandoavanao. Hisaoranay ianao rehefa vita izany.</string>
+    <string name="support_option_small">Kely</string>
+    <string name="support_option_medium">Antonony</string>
+    <string name="support_option_large">Lehibe</string>
 </resources>

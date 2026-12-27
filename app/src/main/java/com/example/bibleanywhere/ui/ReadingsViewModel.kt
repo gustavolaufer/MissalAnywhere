@@ -73,6 +73,10 @@ class ReadingsViewModel(
         _screen.value = Screen.Content(section)
     }
 
+    fun openSupport() {
+        _screen.value = Screen.Support
+    }
+
     fun backToMenu() {
         _screen.value = Screen.Menu
     }

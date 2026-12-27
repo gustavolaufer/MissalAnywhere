@@ -1,5 +1,6 @@
 package com.example.bibleanywhere.ui
 
+import android.app.Activity
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -42,14 +43,19 @@ import com.example.bibleanywhere.util.withLocale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ReadingsScreen(viewModel: ReadingsViewModel, modifier: Modifier = Modifier) {
+fun ReadingsScreen(
+    viewModel: ReadingsViewModel,
+    supportViewModel: SupportViewModel,
+    activity: Activity,
+    modifier: Modifier = Modifier
+) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val screen by viewModel.screen.collectAsStateWithLifecycle()
     val selectedDate by viewModel.selectedDate.collectAsStateWithLifecycle()
     val fontSizeLevel by viewModel.fontSizeLevel.collectAsStateWithLifecycle()
     val selectedLanguage by viewModel.selectedLanguage.collectAsStateWithLifecycle()
 
-    BackHandler(enabled = screen is Screen.Content) {
+    BackHandler(enabled = screen != Screen.Menu) {
         viewModel.backToMenu()
     }
 
@@ -78,11 +84,12 @@ fun ReadingsScreen(viewModel: ReadingsViewModel, modifier: Modifier = Modifier) 
                             text = when (val current = screen) {
                                 Screen.Menu -> stringResource(R.string.app_name)
                                 is Screen.Content -> stringResource(current.section.headingRes)
+                                Screen.Support -> stringResource(R.string.support_title)
                             }
                         )
                     },
                     navigationIcon = {
-                        if (screen is Screen.Content) {
+                        if (screen != Screen.Menu) {
                             IconButton(onClick = { viewModel.backToMenu() }) {
                                 Text(backArrow, style = MaterialTheme.typography.titleLarge)
                             }
@@ -147,6 +154,7 @@ fun ReadingsScreen(viewModel: ReadingsViewModel, modifier: Modifier = Modifier) 
                             onFontSizeSelected = viewModel::setFontSizeLevel,
                             onLanguageSelected = viewModel::selectLanguage,
                             onOpenReading = viewModel::openReading,
+                            onSupportClick = viewModel::openSupport,
                             modifier = Modifier.fillMaxSize()
                         )
                     }
@@ -158,6 +166,11 @@ fun ReadingsScreen(viewModel: ReadingsViewModel, modifier: Modifier = Modifier) 
                             modifier = Modifier.fillMaxSize()
                         )
                     }
+                    Screen.Support -> SupportScreen(
+                        viewModel = supportViewModel,
+                        activity = activity,
+                        modifier = Modifier.fillMaxSize()
+                    )
                 }
             }
         }

@@ -18,4 +18,14 @@
     <string name="font_size_extra_large">Πολύ μεγάλο μέγεθος κειμένου</string>
 
     <string name="footer_credit_prefix">Αναγνώσματα ευγενική προσφορά του</string>
+
+    <string name="support_menu_entry">Υποστήριξη της εφαρμογής</string>
+    <string name="support_title">Υποστήριξη της εφαρμογής</string>
+    <string name="support_description">Το Missal Anywhere είναι δωρεάν και κάθε ανάγνωσμα παραμένει δωρεάν για όλους. Αν θέλετε να βοηθήσετε στην ανάπτυξή του, μπορείτε να κάνετε μια προαιρετική εφάπαξ συνεισφορά. Αυτό δεν ξεκλειδώνει καμία επιπλέον λειτουργία.</string>
+    <string name="support_unavailable">Η υποστήριξη δεν είναι διαθέσιμη αυτή τη στιγμή.</string>
+    <string name="support_thank_you">Ευχαριστούμε! Η συνεισφορά σας σημαίνει πολλά. Μπορείτε να υποστηρίξετε ξανά την εφαρμογή κάποια άλλη στιγμή.</string>
+    <string name="support_pending">Η πληρωμή σας εξακολουθεί να επεξεργάζεται. Θα σας ευχαριστήσουμε μόλις ολοκληρωθεί.</string>
+    <string name="support_option_small">Μικρή</string>
+    <string name="support_option_medium">Μεσαία</string>
+    <string name="support_option_large">Μεγάλη</string>
 </resources>

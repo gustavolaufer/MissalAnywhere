@@ -18,4 +18,14 @@
     <string name="font_size_extra_large">Tamanho de texto extragrande</string>
 
     <string name="footer_credit_prefix">Leituras disponibilizadas por</string>
+
+    <string name="support_menu_entry">Apoiar a aplicação</string>
+    <string name="support_title">Apoiar a aplicação</string>
+    <string name="support_description">O Missal Anywhere é gratuito, e todas as leituras continuam gratuitas para todos. Se quiser ajudar no seu desenvolvimento, pode fazer uma contribuição única e opcional. Isto não desbloqueia nenhuma funcionalidade extra.</string>
+    <string name="support_unavailable">O apoio não está disponível neste momento.</string>
+    <string name="support_thank_you">Obrigado! A sua contribuição significa muito. Pode voltar a apoiar a aplicação noutra altura.</string>
+    <string name="support_pending">O seu pagamento ainda está a ser processado. Agradecemos assim que for concluído.</string>
+    <string name="support_option_small">Pequena</string>
+    <string name="support_option_medium">Média</string>
+    <string name="support_option_large">Grande</string>
 </resources>

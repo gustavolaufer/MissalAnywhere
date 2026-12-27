@@ -20,4 +20,14 @@
     <string name="font_size_extra_large">Extra large text size</string>
 
     <string name="footer_credit_prefix">Readings courtesy of</string>
+
+    <string name="support_menu_entry">Support the app</string>
+    <string name="support_title">Support the app</string>
+    <string name="support_description">Missal Anywhere is free, and every reading stays free for everyone. If you would like to help with its development, you can make an optional one-time contribution. It does not unlock any extra features.</string>
+    <string name="support_unavailable">Support is not available right now.</string>
+    <string name="support_thank_you">Thank you! Your contribution means a lot. You\'re welcome to support the app again another time.</string>
+    <string name="support_pending">Your payment is still being processed. We\'ll thank you properly once it completes.</string>
+    <string name="support_option_small">Small</string>
+    <string name="support_option_medium">Medium</string>
+    <string name="support_option_large">Large</string>
 </resources>
