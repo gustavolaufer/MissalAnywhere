@@ -1,49 +1,145 @@
 package com.example.bibleanywhere.ui
 
-import androidx.compose.foundation.clickable
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.bibleanywhere.R
-import com.example.bibleanywhere.data.model.DailyReadings
-import com.example.bibleanywhere.data.model.Reading
-import com.example.bibleanywhere.util.toLongEnglishDate
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ReadingsScreen(
-    uiState: ReadingsUiState,
-    onRetry: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        when (uiState) {
-            is ReadingsUiState.Loading -> LoadingContent(modifier = Modifier.fillMaxSize())
-            is ReadingsUiState.Error -> ErrorContent(onRetry = onRetry, modifier = Modifier.fillMaxSize())
-            is ReadingsUiState.Success -> ReadingsContent(
-                readings = uiState.readings,
-                modifier = Modifier.fillMaxSize()
-            )
+fun ReadingsScreen(viewModel: ReadingsViewModel, modifier: Modifier = Modifier) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val screen by viewModel.screen.collectAsStateWithLifecycle()
+    val selectedDate by viewModel.selectedDate.collectAsStateWithLifecycle()
+    val fontSizeLevel by viewModel.fontSizeLevel.collectAsStateWithLifecycle()
+
+    BackHandler(enabled = screen is Screen.Content) {
+        viewModel.backToMenu()
+    }
+
+    val successState = uiState as? ReadingsUiState.Success
+
+    val density = LocalDensity.current
+    CompositionLocalProvider(
+        LocalDensity provides Density(density.density, fontScale = density.fontScale * fontSizeLevel.scale)
+    ) {
+        Scaffold(
+            modifier = modifier.fillMaxSize(),
+            topBar = {
+                TopAppBar(
+                    title = {
+                        Text(
+                            text = when (val current = screen) {
+                                Screen.Menu -> stringResource(R.string.app_name)
+                                is Screen.Content -> stringResource(current.section.headingRes)
+                            }
+                        )
+                    },
+                    navigationIcon = {
+                        if (screen is Screen.Content) {
+                            IconButton(onClick = { viewModel.backToMenu() }) {
+                                Text("←", style = MaterialTheme.typography.titleLarge)
+                            }
+                        }
+                    }
+                )
+            },
+            bottomBar = {
+                val currentScreen = screen
+                if (currentScreen is Screen.Content && successState != null) {
+                    val previous = successState.readings.previousSection(currentScreen.section)
+                    val next = successState.readings.nextSection(currentScreen.section)
+                    if (previous != null || next != null) {
+                        BottomAppBar {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 4.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                if (previous != null) {
+                                    TextButton(onClick = { viewModel.openReading(previous) }) {
+                                        Text("‹ " + stringResource(previous.headingRes))
+                                    }
+                                } else {
+                                    Spacer(Modifier.weight(1f))
+                                }
+                                if (next != null) {
+                                    TextButton(onClick = { viewModel.openReading(next) }) {
+                                        Text(stringResource(next.headingRes) + " ›")
+                                    }
+                                } else {
+                                    Spacer(Modifier.weight(1f))
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        ) { innerPadding ->
+            Surface(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
+                color = MaterialTheme.colorScheme.background
+            ) {
+                when (val currentScreen = screen) {
+                    Screen.Menu -> when (val currentUiState = uiState) {
+                        ReadingsUiState.Loading -> LoadingContent(Modifier.fillMaxSize())
+                        ReadingsUiState.Error -> ErrorContent(
+                            onRetry = viewModel::retry,
+                            modifier = Modifier.fillMaxSize()
+                        )
+                        is ReadingsUiState.Success -> ReadingsMenuContent(
+                            readings = currentUiState.readings,
+                            selectedDate = selectedDate,
+                            today = viewModel.today(),
+                            fontSizeLevel = fontSizeLevel,
+                            onDateSelected = viewModel::selectDate,
+                            onFontSizeSelected = viewModel::setFontSizeLevel,
+                            onOpenReading = viewModel::openReading,
+                            modifier = Modifier.fillMaxSize()
+                        )
+                    }
+                    is Screen.Content -> successState?.let { success ->
+                        ReadingsDetailContent(
+                            readings = success.readings,
+                            section = currentScreen.section,
+                            modifier = Modifier.fillMaxSize()
+                        )
+                    }
+                }
+            }
         }
     }
 }
@@ -71,95 +167,5 @@ private fun ErrorContent(onRetry: () -> Unit, modifier: Modifier = Modifier) {
         Button(onClick = onRetry) {
             Text(stringResource(R.string.retry_button))
         }
-    }
-}
-
-@Composable
-private fun ReadingsContent(readings: DailyReadings, modifier: Modifier = Modifier) {
-    Column(
-        modifier = modifier
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp, vertical = 24.dp)
-    ) {
-        Text(
-            text = readings.date.toLongEnglishDate(),
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Spacer(Modifier.height(4.dp))
-        Text(
-            text = readings.liturgicalTitle,
-            style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Bold
-        )
-        Spacer(Modifier.height(24.dp))
-
-        ReadingSection(
-            heading = stringResource(R.string.heading_first_reading),
-            reading = readings.firstReading
-        )
-        ReadingSection(
-            heading = stringResource(R.string.heading_psalm),
-            reading = readings.psalm
-        )
-        readings.secondReading?.let { secondReading ->
-            ReadingSection(
-                heading = stringResource(R.string.heading_second_reading),
-                reading = secondReading
-            )
-        }
-        ReadingSection(
-            heading = stringResource(R.string.heading_gospel),
-            reading = readings.gospel
-        )
-
-        FooterCredit(copyrightText = readings.copyrightText)
-    }
-}
-
-@Composable
-private fun ReadingSection(heading: String, reading: Reading, modifier: Modifier = Modifier) {
-    Column(modifier = modifier.padding(bottom = 28.dp)) {
-        Text(
-            text = heading,
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary
-        )
-        Text(
-            text = reading.reference,
-            style = MaterialTheme.typography.titleSmall,
-            fontStyle = FontStyle.Italic,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Spacer(Modifier.height(10.dp))
-        Text(
-            text = reading.text,
-            style = MaterialTheme.typography.bodyLarge.copy(
-                lineHeight = MaterialTheme.typography.bodyLarge.lineHeight * 1.4f
-            )
-        )
-    }
-}
-
-@Composable
-private fun FooterCredit(copyrightText: String, modifier: Modifier = Modifier) {
-    val uriHandler = LocalUriHandler.current
-    val linkUrl = stringResource(R.string.footer_link_url)
-    Column(modifier = modifier) {
-        HorizontalDivider()
-        Spacer(Modifier.height(12.dp))
-        Text(
-            text = stringResource(R.string.footer_credit),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.clickable { uriHandler.openUri(linkUrl) }
-        )
-        Spacer(Modifier.height(4.dp))
-        Text(
-            text = copyrightText,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
     }
 }

@@ -80,7 +80,7 @@ class ReadingsRepositoryTest {
 
         var threw = false
         try {
-            repository.loadTodayReadings()
+            repository.loadReadings(repository.today())
         } catch (expected: RuntimeException) {
             threw = true
         }
@@ -99,7 +99,7 @@ class ReadingsRepositoryTest {
             clock = clock
         )
 
-        val result = repository.loadTodayReadings()
+        val result = repository.loadReadings(repository.today())
 
         assertEquals(repository.today(), result.date)
         assertEquals(1, cache.saveCallCount)
@@ -114,10 +114,29 @@ class ReadingsRepositoryTest {
         val source = FakeReadingsSource { throw AssertionError("source should not be called when cache has today's readings") }
         val repository = ReadingsRepository(source = source, cache = cache, clock = clock)
 
-        val result = repository.loadTodayReadings()
+        val result = repository.loadReadings(today)
 
         assertEquals(today, result.date)
         assertEquals(0, source.callCount)
         assertFalse(cache.saveCallCount > 1)
+    }
+
+    @Test
+    fun `a date other than today is neither read from nor written to the cache`() = runTest {
+        val clock = Clock.fixed(Instant.parse("2026-12-27T00:00:00Z"), ZoneId.of("Australia/Brisbane"))
+        val today = LocalDate.now(clock)
+        val otherDate = today.minusDays(5)
+        val cache = FakeReadingsCache()
+        // If the cache were consulted for a non-today date, this stale entry would be returned.
+        cache.save(sampleReadings(otherDate).copy(liturgicalTitle = "Stale cached title"))
+        val saveCallCountAfterSeeding = cache.saveCallCount
+        val source = FakeReadingsSource { sampleReadings(it) }
+        val repository = ReadingsRepository(source = source, cache = cache, clock = clock)
+
+        val result = repository.loadReadings(otherDate)
+
+        assertEquals(1, source.callCount)
+        assertEquals("Some Feast", result.liturgicalTitle)
+        assertEquals("fetching a non-today date must not write to the cache", saveCallCountAfterSeeding, cache.saveCallCount)
     }
 }

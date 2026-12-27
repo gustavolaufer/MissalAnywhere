@@ -11,4 +11,10 @@ class DateFormattingTest {
         val date = LocalDate.of(2026, 12, 27)
         assertEquals("Sunday 27 December 2026", date.toLongEnglishDate())
     }
+
+    @Test
+    fun `formats date as a short English date`() {
+        val date = LocalDate.of(2026, 12, 27)
+        assertEquals("27 Dec 2026", date.toShortEnglishDate())
+    }
 }
