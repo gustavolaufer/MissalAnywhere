@@ -21,14 +21,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.bibleanywhere.R
+import com.example.bibleanywhere.data.AppLanguage
 import com.example.bibleanywhere.data.model.DailyReadings
 import com.example.bibleanywhere.data.settings.FontSizeLevel
-import com.example.bibleanywhere.util.toLongEnglishDate
+import com.example.bibleanywhere.util.toLongLocalizedDate
 import java.time.LocalDate
+import java.util.Locale
 
 @Composable
 fun ReadingsMenuContent(
@@ -36,8 +40,10 @@ fun ReadingsMenuContent(
     selectedDate: LocalDate,
     today: LocalDate,
     fontSizeLevel: FontSizeLevel,
+    selectedLanguage: AppLanguage,
     onDateSelected: (LocalDate) -> Unit,
     onFontSizeSelected: (FontSizeLevel) -> Unit,
+    onLanguageSelected: (AppLanguage) -> Unit,
     onOpenReading: (ReadingSection) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -54,13 +60,17 @@ fun ReadingsMenuContent(
             modifier = Modifier.fillMaxWidth()
         )
         Spacer(Modifier.height(4.dp))
-        LanguageRow()
+        LanguageSelector(
+            selected = selectedLanguage,
+            onLanguageSelected = onLanguageSelected,
+            modifier = Modifier.fillMaxWidth()
+        )
         Spacer(Modifier.height(4.dp))
         FontSizeRow(selected = fontSizeLevel, onSelect = onFontSizeSelected)
 
         Spacer(Modifier.height(20.dp))
         Text(
-            text = readings.date.toLongEnglishDate(),
+            text = readings.date.toLongLocalizedDate(Locale.forLanguageTag(selectedLanguage.uiLocaleTag)),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -102,27 +112,10 @@ fun ReadingsMenuContent(
         )
 
         Spacer(Modifier.height(28.dp))
-        FooterCredit(copyrightText = readings.copyrightText)
-    }
-}
-
-@Composable
-private fun LanguageRow(modifier: Modifier = Modifier) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(vertical = 8.dp, horizontal = 4.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(
-            text = stringResource(R.string.language_label),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Spacer(Modifier.width(8.dp))
-        Text(
-            text = stringResource(R.string.language_english),
-            style = MaterialTheme.typography.bodyLarge
+        FooterCredit(
+            attributionText = readings.attributionText,
+            sourceUrl = readings.sourceUrl,
+            sourceLabel = readings.sourceLabel
         )
     }
 }
@@ -147,11 +140,14 @@ private fun FontSizeRow(
         Spacer(Modifier.width(8.dp))
         FontSizeLevel.entries.forEach { level ->
             val isSelected = level == selected
+            val description = stringResource(level.contentDescriptionRes)
             Surface(
                 onClick = { onSelect(level) },
                 shape = CircleShape,
                 color = if (isSelected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
-                modifier = Modifier.padding(end = 6.dp)
+                modifier = Modifier
+                    .padding(end = 6.dp)
+                    .clearAndSetSemantics { contentDescription = description }
             ) {
                 Text(
                     text = "A",
@@ -218,27 +214,33 @@ private fun ReadingRow(
 }
 
 @Composable
-private fun FooterCredit(copyrightText: String, modifier: Modifier = Modifier) {
+private fun FooterCredit(
+    attributionText: String?,
+    sourceUrl: String,
+    sourceLabel: String,
+    modifier: Modifier = Modifier
+) {
     val uriHandler = LocalUriHandler.current
-    val linkUrl = stringResource(R.string.footer_link_url)
     Column(modifier = modifier) {
         HorizontalDivider()
         Spacer(Modifier.height(12.dp))
         Surface(
-            onClick = { uriHandler.openUri(linkUrl) },
+            onClick = { uriHandler.openUri(sourceUrl) },
             color = Color.Transparent
         ) {
             Text(
-                text = stringResource(R.string.footer_credit),
+                text = stringResource(R.string.footer_credit_prefix) + " " + sourceLabel,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.primary
             )
         }
-        Spacer(Modifier.height(4.dp))
-        Text(
-            text = copyrightText,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        if (!attributionText.isNullOrBlank()) {
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = attributionText,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
     }
 }

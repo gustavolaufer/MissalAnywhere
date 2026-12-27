@@ -1,0 +1,21 @@
+<resources>
+    <string name="error_message">Δεν ήταν δυνατή η φόρτωση αυτών των αναγνωσμάτων. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
+    <string name="retry_button">Δοκιμάστε ξανά</string>
+
+    <string name="heading_first_reading">Πρώτο Ανάγνωσμα</string>
+    <string name="heading_psalm">Ψαλμός</string>
+    <string name="heading_second_reading">Δεύτερο Ανάγνωσμα</string>
+    <string name="heading_gospel">Ευαγγέλιο</string>
+
+    <string name="date_label">Ημερομηνία:</string>
+    <string name="language_label">Γλώσσα:</string>
+    <string name="date_picker_ok">ΟΚ</string>
+    <string name="date_picker_cancel">Άκυρο</string>
+    <string name="font_size_label">Μέγεθος κειμένου:</string>
+    <string name="font_size_small">Μικρό μέγεθος κειμένου</string>
+    <string name="font_size_medium">Μεσαίο μέγεθος κειμένου</string>
+    <string name="font_size_large">Μεγάλο μέγεθος κειμένου</string>
+    <string name="font_size_extra_large">Πολύ μεγάλο μέγεθος κειμένου</string>
+
+    <string name="footer_credit_prefix">Αναγνώσματα ευγενική προσφορά του</string>
+</resources>

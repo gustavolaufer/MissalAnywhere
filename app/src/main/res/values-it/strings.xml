@@ -1,0 +1,21 @@
+<resources>
+    <string name="error_message">Impossibile caricare queste letture. Controlla la connessione e riprova.</string>
+    <string name="retry_button">Riprova</string>
+
+    <string name="heading_first_reading">Prima Lettura</string>
+    <string name="heading_psalm">Salmo Responsoriale</string>
+    <string name="heading_second_reading">Seconda Lettura</string>
+    <string name="heading_gospel">Vangelo</string>
+
+    <string name="date_label">Data:</string>
+    <string name="language_label">Lingua:</string>
+    <string name="date_picker_ok">OK</string>
+    <string name="date_picker_cancel">Annulla</string>
+    <string name="font_size_label">Dimensione testo:</string>
+    <string name="font_size_small">Dimensione testo piccola</string>
+    <string name="font_size_medium">Dimensione testo media</string>
+    <string name="font_size_large">Dimensione testo grande</string>
+    <string name="font_size_extra_large">Dimensione testo molto grande</string>
+
+    <string name="footer_credit_prefix">Letture per gentile concessione di</string>
+</resources>

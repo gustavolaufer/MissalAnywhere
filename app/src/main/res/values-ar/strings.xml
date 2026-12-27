@@ -1,0 +1,21 @@
+<resources>
+    <string name="error_message">تعذّر تحميل هذه القراءات. تحقق من اتصالك وحاول مرة أخرى.</string>
+    <string name="retry_button">إعادة المحاولة</string>
+
+    <string name="heading_first_reading">القراءة الأولى</string>
+    <string name="heading_psalm">المزمور</string>
+    <string name="heading_second_reading">القراءة الثانية</string>
+    <string name="heading_gospel">الإنجيل</string>
+
+    <string name="date_label">التاريخ:</string>
+    <string name="language_label">اللغة:</string>
+    <string name="date_picker_ok">موافق</string>
+    <string name="date_picker_cancel">إلغاء</string>
+    <string name="font_size_label">حجم النص:</string>
+    <string name="font_size_small">حجم نص صغير</string>
+    <string name="font_size_medium">حجم نص متوسط</string>
+    <string name="font_size_large">حجم نص كبير</string>
+    <string name="font_size_extra_large">حجم نص كبير جدًا</string>
+
+    <string name="footer_credit_prefix">القراءات بإذن من</string>
+</resources>

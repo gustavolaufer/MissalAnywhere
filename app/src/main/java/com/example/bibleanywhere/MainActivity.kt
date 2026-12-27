@@ -12,7 +12,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.bibleanywhere.data.ReadingsRepository
 import com.example.bibleanywhere.data.cache.FileReadingsCache
 import com.example.bibleanywhere.data.evangelizo.EvangelizoReadingsSource
-import com.example.bibleanywhere.data.settings.FontSizePreferences
+import com.example.bibleanywhere.data.settings.AppPreferences
 import com.example.bibleanywhere.ui.ReadingsScreen
 import com.example.bibleanywhere.ui.ReadingsViewModel
 import com.example.bibleanywhere.ui.theme.BibleAnywhereTheme
@@ -31,7 +31,7 @@ class MainActivity : ComponentActivity() {
                                     source = EvangelizoReadingsSource(),
                                     cache = FileReadingsCache(applicationContext)
                                 ),
-                                fontSizePreferences = FontSizePreferences(applicationContext)
+                                preferences = AppPreferences(applicationContext)
                             )
                         }
                     }

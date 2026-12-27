@@ -14,5 +14,8 @@ data class DailyReadings(
     val psalm: Reading,
     val secondReading: Reading?,
     val gospel: Reading,
-    val copyrightText: String
+    /** Translation/rights credit line, in the reading's own language. Blank for some languages. */
+    val attributionText: String?,
+    val sourceUrl: String,
+    val sourceLabel: String
 )

@@ -1,0 +1,21 @@
+<resources>
+    <string name="error_message">Não foi possível carregar estas leituras. Verifique a sua ligação e tente novamente.</string>
+    <string name="retry_button">Tentar novamente</string>
+
+    <string name="heading_first_reading">Primeira Leitura</string>
+    <string name="heading_psalm">Salmo Responsorial</string>
+    <string name="heading_second_reading">Segunda Leitura</string>
+    <string name="heading_gospel">Evangelho</string>
+
+    <string name="date_label">Data:</string>
+    <string name="language_label">Idioma:</string>
+    <string name="date_picker_ok">OK</string>
+    <string name="date_picker_cancel">Cancelar</string>
+    <string name="font_size_label">Tamanho do texto:</string>
+    <string name="font_size_small">Tamanho de texto pequeno</string>
+    <string name="font_size_medium">Tamanho de texto médio</string>
+    <string name="font_size_large">Tamanho de texto grande</string>
+    <string name="font_size_extra_large">Tamanho de texto extragrande</string>
+
+    <string name="footer_credit_prefix">Leituras disponibilizadas por</string>
+</resources>

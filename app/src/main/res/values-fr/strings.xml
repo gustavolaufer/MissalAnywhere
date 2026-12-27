@@ -1,0 +1,21 @@
+<resources>
+    <string name="error_message">Impossible de charger ces lectures. Vérifiez votre connexion et réessayez.</string>
+    <string name="retry_button">Réessayer</string>
+
+    <string name="heading_first_reading">Première Lecture</string>
+    <string name="heading_psalm">Psaume</string>
+    <string name="heading_second_reading">Deuxième Lecture</string>
+    <string name="heading_gospel">Évangile</string>
+
+    <string name="date_label">Date :</string>
+    <string name="language_label">Langue :</string>
+    <string name="date_picker_ok">OK</string>
+    <string name="date_picker_cancel">Annuler</string>
+    <string name="font_size_label">Taille du texte :</string>
+    <string name="font_size_small">Petite taille de texte</string>
+    <string name="font_size_medium">Taille de texte moyenne</string>
+    <string name="font_size_large">Grande taille de texte</string>
+    <string name="font_size_extra_large">Très grande taille de texte</string>
+
+    <string name="footer_credit_prefix">Lectures proposées par</string>
+</resources>

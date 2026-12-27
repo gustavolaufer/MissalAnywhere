@@ -24,15 +24,21 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.bibleanywhere.R
+import com.example.bibleanywhere.util.withLocale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -41,6 +47,7 @@ fun ReadingsScreen(viewModel: ReadingsViewModel, modifier: Modifier = Modifier) 
     val screen by viewModel.screen.collectAsStateWithLifecycle()
     val selectedDate by viewModel.selectedDate.collectAsStateWithLifecycle()
     val fontSizeLevel by viewModel.fontSizeLevel.collectAsStateWithLifecycle()
+    val selectedLanguage by viewModel.selectedLanguage.collectAsStateWithLifecycle()
 
     BackHandler(enabled = screen is Screen.Content) {
         viewModel.backToMenu()
@@ -49,8 +56,18 @@ fun ReadingsScreen(viewModel: ReadingsViewModel, modifier: Modifier = Modifier) 
     val successState = uiState as? ReadingsUiState.Success
 
     val density = LocalDensity.current
+    val baseContext = LocalContext.current
+    val localizedContext = remember(baseContext, selectedLanguage) {
+        baseContext.withLocale(selectedLanguage.uiLocaleTag)
+    }
+    val layoutDirection = if (selectedLanguage.isRtl) LayoutDirection.Rtl else LayoutDirection.Ltr
+    val backArrow = if (selectedLanguage.isRtl) "→" else "←"
+
     CompositionLocalProvider(
-        LocalDensity provides Density(density.density, fontScale = density.fontScale * fontSizeLevel.scale)
+        LocalDensity provides Density(density.density, fontScale = density.fontScale * fontSizeLevel.scale),
+        LocalContext provides localizedContext,
+        LocalConfiguration provides localizedContext.resources.configuration,
+        LocalLayoutDirection provides layoutDirection
     ) {
         Scaffold(
             modifier = modifier.fillMaxSize(),
@@ -67,7 +84,7 @@ fun ReadingsScreen(viewModel: ReadingsViewModel, modifier: Modifier = Modifier) 
                     navigationIcon = {
                         if (screen is Screen.Content) {
                             IconButton(onClick = { viewModel.backToMenu() }) {
-                                Text("←", style = MaterialTheme.typography.titleLarge)
+                                Text(backArrow, style = MaterialTheme.typography.titleLarge)
                             }
                         }
                     }
@@ -125,8 +142,10 @@ fun ReadingsScreen(viewModel: ReadingsViewModel, modifier: Modifier = Modifier) 
                             selectedDate = selectedDate,
                             today = viewModel.today(),
                             fontSizeLevel = fontSizeLevel,
+                            selectedLanguage = selectedLanguage,
                             onDateSelected = viewModel::selectDate,
                             onFontSizeSelected = viewModel::setFontSizeLevel,
+                            onLanguageSelected = viewModel::selectLanguage,
                             onOpenReading = viewModel::openReading,
                             modifier = Modifier.fillMaxSize()
                         )
@@ -135,6 +154,7 @@ fun ReadingsScreen(viewModel: ReadingsViewModel, modifier: Modifier = Modifier) 
                         ReadingsDetailContent(
                             readings = success.readings,
                             section = currentScreen.section,
+                            language = selectedLanguage,
                             modifier = Modifier.fillMaxSize()
                         )
                     }

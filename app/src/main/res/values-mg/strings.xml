@@ -1,0 +1,21 @@
+<resources>
+    <string name="error_message">Tsy afaka naka ireto vakiteny ireto. Jereo ny fifandraisanao ary andramo indray.</string>
+    <string name="retry_button">Andramo indray</string>
+
+    <string name="heading_first_reading">Vakiteny Voalohany</string>
+    <string name="heading_psalm">Salamo</string>
+    <string name="heading_second_reading">Vakiteny Faharoa</string>
+    <string name="heading_gospel">Evanjely</string>
+
+    <string name="date_label">Daty:</string>
+    <string name="language_label">Fiteny:</string>
+    <string name="date_picker_ok">Eny</string>
+    <string name="date_picker_cancel">Aoka ihany</string>
+    <string name="font_size_label">Haben\'ny soratra:</string>
+    <string name="font_size_small">Soratra kely</string>
+    <string name="font_size_medium">Soratra antonony</string>
+    <string name="font_size_large">Soratra lehibe</string>
+    <string name="font_size_extra_large">Soratra lehibe dia lehibe</string>
+
+    <string name="footer_credit_prefix">Vakiteny avy amin\'ny</string>
+</resources>

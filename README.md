@@ -1,7 +1,9 @@
-# Bible Anywhere
+# Missal Anywhere
 
-Shows today's Catholic Mass readings in English, automatically, as soon as you open the app.
-No login, no menus, no setup. Readings come from the [Evangelizo](https://dailygospel.org) feed.
+Shows the Catholic Mass readings for any day within 30 days of today, automatically, as soon as
+you open the app. No login, no account setup. Readings come from the [Evangelizo](https://dailygospel.org)
+feed, available in 11 languages (plus a Brazilian-Portuguese interface variant), with an in-app
+reading-text size control independent of your phone's own font size setting.
 
 ## Run it from Android Studio (no coding knowledge needed)
 
@@ -19,9 +21,10 @@ No login, no menus, no setup. Readings come from the [Evangelizo](https://dailyg
    and open the app automatically. The first launch takes a few extra seconds while it downloads
    today's readings.
 
-You should see: today's date, the name of the day (e.g. a feast or season), then the First Reading,
-Psalm, Second Reading (on days that have one) and Gospel, each with their Bible reference and full
-text, followed by a small credit line at the bottom.
+You should see: today's date, the name of the day (e.g. a feast or season), then four rows (First
+Reading, Psalm, Second Reading on days that have one, and Gospel) — tap a row to read its full
+text. From the main screen you can also change the **Date** (any day within 30 days of today),
+the **Language**, and the **Text size**, followed by a small credit line at the bottom.
 
 ## Install it on your own phone
 
@@ -55,3 +58,7 @@ text, followed by a small credit line at the bottom.
 - The app always uses your phone's own date and time zone, so "today" is always your local today.
 - If loading fails and nothing has been saved for today yet, you'll see a short message and a
   **Try again** button.
+- Changing **Language** switches both the Bible readings (Evangelizo's own official translation
+  for that language) and the app's own menu text. The two Portuguese options show the same
+  reading text (Evangelizo only has one Portuguese translation) but word the app's own interface
+  for Brazil or Portugal respectively.

@@ -1,0 +1,21 @@
+<resources>
+    <string name="error_message">Deze lezingen konden niet worden geladen. Controleer je verbinding en probeer het opnieuw.</string>
+    <string name="retry_button">Opnieuw proberen</string>
+
+    <string name="heading_first_reading">Eerste Lezing</string>
+    <string name="heading_psalm">Antwoordpsalm</string>
+    <string name="heading_second_reading">Tweede Lezing</string>
+    <string name="heading_gospel">Evangelie</string>
+
+    <string name="date_label">Datum:</string>
+    <string name="language_label">Taal:</string>
+    <string name="date_picker_ok">OK</string>
+    <string name="date_picker_cancel">Annuleren</string>
+    <string name="font_size_label">Tekstgrootte:</string>
+    <string name="font_size_small">Kleine tekstgrootte</string>
+    <string name="font_size_medium">Gemiddelde tekstgrootte</string>
+    <string name="font_size_large">Grote tekstgrootte</string>
+    <string name="font_size_extra_large">Extra grote tekstgrootte</string>
+
+    <string name="footer_credit_prefix">Lezingen met dank aan</string>
+</resources>

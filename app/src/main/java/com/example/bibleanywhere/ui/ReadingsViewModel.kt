@@ -2,9 +2,10 @@ package com.example.bibleanywhere.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.bibleanywhere.data.AppLanguage
 import com.example.bibleanywhere.data.ReadingsRepository
+import com.example.bibleanywhere.data.settings.AppPreferences
 import com.example.bibleanywhere.data.settings.FontSizeLevel
-import com.example.bibleanywhere.data.settings.FontSizePreferences
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -13,16 +14,19 @@ import java.time.LocalDate
 
 class ReadingsViewModel(
     private val repository: ReadingsRepository,
-    private val fontSizePreferences: FontSizePreferences
+    private val preferences: AppPreferences
 ) : ViewModel() {
 
-    private val _fontSizeLevel = MutableStateFlow(fontSizePreferences.load())
+    private val _fontSizeLevel = MutableStateFlow(preferences.loadFontSize())
     val fontSizeLevel: StateFlow<FontSizeLevel> = _fontSizeLevel.asStateFlow()
 
     fun setFontSizeLevel(level: FontSizeLevel) {
         _fontSizeLevel.value = level
-        fontSizePreferences.save(level)
+        preferences.saveFontSize(level)
     }
+
+    private val _selectedLanguage = MutableStateFlow(preferences.loadLanguage())
+    val selectedLanguage: StateFlow<AppLanguage> = _selectedLanguage.asStateFlow()
 
     private val _uiState = MutableStateFlow<ReadingsUiState>(ReadingsUiState.Loading)
     val uiState: StateFlow<ReadingsUiState> = _uiState.asStateFlow()
@@ -38,7 +42,7 @@ class ReadingsViewModel(
     private var loadedForDate: LocalDate? = null
 
     init {
-        load(repository.today())
+        load(repository.today(), _selectedLanguage.value)
     }
 
     fun today(): LocalDate = repository.today()
@@ -48,16 +52,22 @@ class ReadingsViewModel(
         if (!followingToday) return
         val today = repository.today()
         if (today != loadedForDate) {
-            load(today)
+            load(today, _selectedLanguage.value)
         }
     }
 
     fun selectDate(date: LocalDate) {
         followingToday = date == repository.today()
-        load(date)
+        load(date, _selectedLanguage.value)
     }
 
-    fun retry() = load(_selectedDate.value)
+    fun selectLanguage(language: AppLanguage) {
+        _selectedLanguage.value = language
+        preferences.saveLanguage(language)
+        load(_selectedDate.value, language)
+    }
+
+    fun retry() = load(_selectedDate.value, _selectedLanguage.value)
 
     fun openReading(section: ReadingSection) {
         _screen.value = Screen.Content(section)
@@ -67,7 +77,7 @@ class ReadingsViewModel(
         _screen.value = Screen.Menu
     }
 
-    private fun load(date: LocalDate) {
+    private fun load(date: LocalDate, language: AppLanguage) {
         _screen.value = Screen.Menu
         _selectedDate.value = date
         // Set before the coroutine suspends so a resume effect firing right after
@@ -75,7 +85,7 @@ class ReadingsViewModel(
         loadedForDate = date
         _uiState.value = ReadingsUiState.Loading
         viewModelScope.launch {
-            runCatching { repository.loadReadings(date) }
+            runCatching { repository.loadReadings(date, language.feedCode) }
                 .onSuccess { _uiState.value = ReadingsUiState.Success(it) }
                 .onFailure {
                     loadedForDate = null

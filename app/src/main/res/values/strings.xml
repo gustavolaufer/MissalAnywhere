@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Bible Anywhere</string>
+    <string name="app_name">Missal Anywhere</string>
 
     <string name="error_message">Couldn\'t load these readings. Check your connection and try again.</string>
     <string name="retry_button">Try again</string>
@@ -11,7 +11,6 @@
 
     <string name="date_label">Date:</string>
     <string name="language_label">Language:</string>
-    <string name="language_english">English</string>
     <string name="date_picker_ok">OK</string>
     <string name="date_picker_cancel">Cancel</string>
     <string name="font_size_label">Text size:</string>
@@ -20,6 +19,5 @@
     <string name="font_size_large">Large text size</string>
     <string name="font_size_extra_large">Extra large text size</string>
 
-    <string name="footer_credit">Readings courtesy of Evangelizo / dailygospel.org</string>
-    <string name="footer_link_url">https://dailygospel.org</string>
+    <string name="footer_credit_prefix">Readings courtesy of</string>
 </resources>

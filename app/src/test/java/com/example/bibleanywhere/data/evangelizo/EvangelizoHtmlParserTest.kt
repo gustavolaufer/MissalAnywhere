@@ -6,7 +6,8 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-private const val COPYRIGHT_LINE = "Copyright © Confraternity of Christian Doctrine, USCCB"
+private const val ENGLISH_ATTRIBUTION = "Copyright © Confraternity of Christian Doctrine, USCCB"
+private const val PORTUGUESE_ATTRIBUTION = "Tradução litúrgica da Bíblia"
 
 private fun fixture(name: String): String {
     val stream = requireNotNull(
@@ -17,7 +18,7 @@ private fun fixture(name: String): String {
 
 class EvangelizoHtmlParserTest {
 
-    // --- 2026-12-27 (The Holy Family - Feast): has a second reading ---
+    // --- 2026-12-27 (The Holy Family - Feast), English: has a second reading ---
 
     @Test
     fun `parses liturgical title`() {
@@ -32,14 +33,21 @@ class EvangelizoHtmlParserTest {
     }
 
     @Test
-    fun `parses first reading text and copyright, decoding entities and quotes`() {
+    fun `parses first reading text and attribution, decoding entities and quotes`() {
         val body = EvangelizoHtmlParser.parseReadingBody(fixture("20261227_reading_FR.txt"))
         assertTrue(body.text.startsWith("The word of the LORD came to Abram in a vision: \"Fear not, Abram!"))
         assertTrue(body.text.endsWith("Abraham gave the name Isaac to this son of his whom Sarah bore him."))
         assertFalse(body.text.contains("Copyright"))
         assertFalse(body.text.contains("subscribe"))
         assertFalse(body.text.contains("<br"))
-        assertEquals(COPYRIGHT_LINE, body.copyrightLine)
+        assertEquals(ENGLISH_ATTRIBUTION, body.attributionLine)
+    }
+
+    @Test
+    fun `extracts the subscribe link from the invitation line`() {
+        val body = EvangelizoHtmlParser.parseReadingBody(fixture("20261227_reading_FR.txt"))
+        assertEquals("https://dailygospel.org/AM/gospel", body.sourceUrl)
+        assertEquals("dailygospel.org", body.sourceLabel)
     }
 
     @Test
@@ -64,7 +72,7 @@ class EvangelizoHtmlParserTest {
         assertTrue(body.text.isNotBlank())
     }
 
-    // --- 2026-12-28 (The Holy Innocents, martyrs - Feast): no second reading ---
+    // --- 2026-12-28 (The Holy Innocents, martyrs - Feast), English: no second reading ---
 
     @Test
     fun `second reading reference is empty on a day with no second reading`() {
@@ -73,10 +81,10 @@ class EvangelizoHtmlParserTest {
     }
 
     @Test
-    fun `second reading text is only copyright and invitation on a day with no second reading`() {
+    fun `second reading text is only attribution and invitation on a day with no second reading`() {
         val body = EvangelizoHtmlParser.parseReadingBody(fixture("20261228_reading_SR.txt"))
         assertEquals("", body.text)
-        assertEquals(COPYRIGHT_LINE, body.copyrightLine)
+        assertEquals(ENGLISH_ATTRIBUTION, body.attributionLine)
     }
 
     @Test
@@ -85,6 +93,47 @@ class EvangelizoHtmlParserTest {
         val gospel = EvangelizoHtmlParser.parseReadingBody(fixture("20261228_reading_GSP.txt"))
         assertTrue(firstReading.text.isNotBlank())
         assertTrue(gospel.text.isNotBlank())
+    }
+
+    // --- Portuguese: same two dates, completely different attribution wording ---
+
+    @Test
+    fun `parses Portuguese liturgical title and reading text`() {
+        val title = EvangelizoHtmlParser.parseSimpleField(fixture("PT_20261227_liturgic_t.txt"))
+        assertEquals("Sagrada Família de Jesus, Maria e José – festa", title)
+
+        val body = EvangelizoHtmlParser.parseReadingBody(fixture("PT_20261227_reading_FR.txt"))
+        assertTrue(body.text.startsWith("Naqueles dias, foi dirigida a Abrão a palavra do Senhor numa visão"))
+        assertFalse(body.text.contains("Copyright"))
+        assertEquals(PORTUGUESE_ATTRIBUTION, body.attributionLine)
+        assertEquals("evangelhoquotidiano.org", body.sourceLabel)
+    }
+
+    @Test
+    fun `Portuguese day with no second reading is still detected correctly`() {
+        val reference = EvangelizoHtmlParser.parseSimpleField(fixture("PT_20261228_reading_lt_SR.txt"))
+        val body = EvangelizoHtmlParser.parseReadingBody(fixture("PT_20261228_reading_SR.txt"))
+        assertEquals("", reference)
+        assertEquals("", body.text)
+        assertEquals(PORTUGUESE_ATTRIBUTION, body.attributionLine)
+    }
+
+    // --- Greek: the feed provides no attribution line at all for this language ---
+
+    @Test
+    fun `Greek reading has blank attribution but still parses its text`() {
+        val body = EvangelizoHtmlParser.parseReadingBody(fixture("GR_20261227_reading_GSP.txt"))
+        assertTrue(body.text.isNotBlank())
+        assertNull(body.attributionLine)
+        assertEquals("evaggeliokathemera.org", body.sourceLabel)
+    }
+
+    @Test
+    fun `Greek day with no second reading is still detected correctly`() {
+        val reference = EvangelizoHtmlParser.parseSimpleField(fixture("GR_20261228_reading_lt_SR.txt"))
+        val body = EvangelizoHtmlParser.parseReadingBody(fixture("GR_20261228_reading_SR.txt"))
+        assertEquals("", reference)
+        assertEquals("", body.text)
     }
 
     // --- error page detection ---
@@ -107,6 +156,8 @@ class EvangelizoHtmlParserTest {
     fun `missing reference field parses to blank, not null`() {
         val reference = EvangelizoHtmlParser.parseSimpleField("")
         assertEquals("", reference)
-        assertNull(EvangelizoHtmlParser.parseReadingBody("").copyrightLine)
+        val body = EvangelizoHtmlParser.parseReadingBody("")
+        assertNull(body.attributionLine)
+        assertNull(body.sourceUrl)
     }
 }

@@ -1,0 +1,21 @@
+<resources>
+    <string name="error_message">Nie można wczytać tych czytań. Sprawdź połączenie i spróbuj ponownie.</string>
+    <string name="retry_button">Spróbuj ponownie</string>
+
+    <string name="heading_first_reading">Pierwsze czytanie</string>
+    <string name="heading_psalm">Psalm responsoryjny</string>
+    <string name="heading_second_reading">Drugie czytanie</string>
+    <string name="heading_gospel">Ewangelia</string>
+
+    <string name="date_label">Data:</string>
+    <string name="language_label">Język:</string>
+    <string name="date_picker_ok">OK</string>
+    <string name="date_picker_cancel">Anuluj</string>
+    <string name="font_size_label">Rozmiar tekstu:</string>
+    <string name="font_size_small">Mały rozmiar tekstu</string>
+    <string name="font_size_medium">Średni rozmiar tekstu</string>
+    <string name="font_size_large">Duży rozmiar tekstu</string>
+    <string name="font_size_extra_large">Bardzo duży rozmiar tekstu</string>
+
+    <string name="footer_credit_prefix">Czytania dzięki uprzejmości</string>
+</resources>

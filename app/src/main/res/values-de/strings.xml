@@ -1,0 +1,21 @@
+<resources>
+    <string name="error_message">Diese Lesungen konnten nicht geladen werden. Überprüfe deine Verbindung und versuche es erneut.</string>
+    <string name="retry_button">Erneut versuchen</string>
+
+    <string name="heading_first_reading">Erste Lesung</string>
+    <string name="heading_psalm">Antwortpsalm</string>
+    <string name="heading_second_reading">Zweite Lesung</string>
+    <string name="heading_gospel">Evangelium</string>
+
+    <string name="date_label">Datum:</string>
+    <string name="language_label">Sprache:</string>
+    <string name="date_picker_ok">OK</string>
+    <string name="date_picker_cancel">Abbrechen</string>
+    <string name="font_size_label">Textgröße:</string>
+    <string name="font_size_small">Kleine Textgröße</string>
+    <string name="font_size_medium">Mittlere Textgröße</string>
+    <string name="font_size_large">Große Textgröße</string>
+    <string name="font_size_extra_large">Sehr große Textgröße</string>
+
+    <string name="footer_credit_prefix">Lesungen mit freundlicher Genehmigung von</string>
+</resources>

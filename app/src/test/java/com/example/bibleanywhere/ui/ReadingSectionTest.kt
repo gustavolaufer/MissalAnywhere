@@ -14,7 +14,9 @@ private fun readings(hasSecond: Boolean) = DailyReadings(
     psalm = Reading("Psalm 1", "..."),
     secondReading = if (hasSecond) Reading("Hebrews 1,1", "...") else null,
     gospel = Reading("Luke 1,1", "..."),
-    copyrightText = "Copyright © Confraternity of Christian Doctrine, USCCB"
+    attributionText = "Copyright © Confraternity of Christian Doctrine, USCCB",
+    sourceUrl = "https://dailygospel.org",
+    sourceLabel = "dailygospel.org"
 )
 
 class ReadingSectionTest {

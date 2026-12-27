@@ -1,0 +1,5 @@
+<resources>
+    <string name="error_message">Não foi possível carregar essas leituras. Verifique sua conexão e tente novamente.</string>
+    <string name="font_size_extra_large">Tamanho de texto extra grande</string>
+    <string name="footer_credit_prefix">Leituras cedidas por</string>
+</resources>
