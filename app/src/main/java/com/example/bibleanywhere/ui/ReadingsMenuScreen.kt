@@ -1,6 +1,8 @@
 package com.example.bibleanywhere.ui
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,6 +13,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -112,17 +116,26 @@ fun ReadingsMenuContent(
             onClick = { onOpenReading(ReadingSection.GOSPEL) }
         )
 
-        Spacer(Modifier.height(20.dp))
-        Surface(onClick = onSupportClick, color = Color.Transparent, modifier = Modifier.fillMaxWidth()) {
-            Text(
-                text = stringResource(R.string.support_menu_entry),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(vertical = 8.dp)
-            )
+        Spacer(Modifier.height(28.dp))
+        Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            Button(
+                onClick = onSupportClick,
+                shape = RoundedCornerShape(28.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.tertiary,
+                    contentColor = MaterialTheme.colorScheme.onTertiary
+                ),
+                contentPadding = PaddingValues(horizontal = 36.dp, vertical = 16.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.support_menu_entry),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+            }
         }
 
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(20.dp))
         FooterCredit(
             attributionText = readings.attributionText,
             sourceUrl = readings.sourceUrl,
