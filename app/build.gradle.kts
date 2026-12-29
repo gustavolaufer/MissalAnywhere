@@ -4,13 +4,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.bibleanywhere"
+    namespace = "com.bestdatatable.missalanywhere"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.bibleanywhere"
+        applicationId = "com.bestdatatable.missalanywhere"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
