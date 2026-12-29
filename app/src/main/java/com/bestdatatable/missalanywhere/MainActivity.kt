@@ -17,14 +17,14 @@ import com.bestdatatable.missalanywhere.data.settings.AppPreferences
 import com.bestdatatable.missalanywhere.ui.ReadingsScreen
 import com.bestdatatable.missalanywhere.ui.ReadingsViewModel
 import com.bestdatatable.missalanywhere.ui.SupportViewModel
-import com.bestdatatable.missalanywhere.ui.theme.BibleAnywhereTheme
+import com.bestdatatable.missalanywhere.ui.theme.MissalAnywhereTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            BibleAnywhereTheme {
+            MissalAnywhereTheme {
                 val viewModel: ReadingsViewModel = viewModel(
                     factory = viewModelFactory {
                         initializer {

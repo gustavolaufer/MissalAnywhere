@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Bible Anywhere"
+rootProject.name = "Missal Anywhere"
 include(":app")
